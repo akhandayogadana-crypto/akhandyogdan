@@ -1,0 +1,4 @@
+/login.html /portal/login.html 302
+/admin.html /portal/admin.html 302
+/admin-reset.html /portal/login.html 302
+/membership.html /portal/register.html 302
