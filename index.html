@@ -1,71 +1,706 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b50">
-  <title>Akhand Yogdan Association | Member Portal</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AKHAND YOGDAN ASSOCIATION SULTANPUR</title>
+<meta name="description" content="Akhand Yogdan Association Sultanpur - Education, Social Service, Sports and Community Development.">
+
+<style>
+:root{
+  --navy:#09264b;
+  --blue:#123f70;
+  --saffron:#f28c18;
+  --white:#ffffff;
+  --light:#f3f6fa;
+  --dark:#202b38;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  color:var(--dark);
+  background:#fff;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:92%;max-width:1200px;margin:auto}
+
+/* Top Contact Bar */
+.topbar{
+  background:var(--navy);
+  color:#fff;
+  padding:8px 0;
+  font-size:13px;
+}
+.topbar .container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* Header */
+.header{
+  background:#fff;
+  padding:15px 0;
+  border-bottom:4px solid var(--saffron);
+}
+.header-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo{
+  width:85px;
+  height:85px;
+  object-fit:contain;
+}
+.founder{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--saffron);
+}
+.header-title{
+  flex:1;
+  text-align:center;
+}
+.header-title h1{
+  color:var(--navy);
+  font-size:clamp(19px,3vw,32px);
+  font-weight:800;
+}
+.header-title p{
+  color:var(--saffron);
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* Navigation */
+nav{background:var(--navy);position:sticky;top:0;z-index:1000}
+.nav-inner{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  list-style:none;
+}
+.nav-links li{position:relative}
+.nav-links>li>a,
+.dropbtn{
+  display:block;
+  color:white;
+  padding:14px 12px;
+  font-size:13px;
+  font-weight:bold;
+  border:0;
+  background:none;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-links>li>a:hover,
+.dropbtn:hover{background:var(--saffron);color:#111}
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  min-width:190px;
+  background:#fff;
+  box-shadow:0 5px 15px #0002;
+  list-style:none;
+}
+.dropdown-menu a{
+  display:block;
+  padding:10px 14px;
+  color:var(--navy);
+  border-bottom:1px solid #eee;
+  font-size:13px;
+}
+.dropdown-menu a:hover{background:var(--saffron);color:#fff}
+.dropdown:hover .dropdown-menu,
+.dropdown.open .dropdown-menu{display:block}
+.menu-toggle{
+  display:none;
+  color:#fff;
+  background:var(--navy);
+  border:0;
+  font-size:25px;
+  padding:8px 14px;
+  cursor:pointer;
+}
+
+/* Hero Slider */
+.hero{
+  position:relative;
+  min-height:390px;
+  background:linear-gradient(120deg,#09264b,#1b5687);
+  overflow:hidden;
+}
+.slide{
+  display:none;
+  min-height:390px;
+  background-position:center;
+  background-size:cover;
+  position:relative;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+.slide.active{display:flex}
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#001b39c9,#001b3966);
+}
+.slide-content{
+  position:relative;
+  z-index:1;
+  padding:40px 20px;
+  max-width:850px;
+}
+.slide-content h2{
+  font-size:clamp(25px,5vw,45px);
+  margin-bottom:12px;
+}
+.slide-content p{font-size:18px;margin-bottom:22px}
+.btn{
+  display:inline-block;
+  background:var(--saffron);
+  color:#fff;
+  padding:11px 23px;
+  border-radius:4px;
+  font-weight:bold;
+  margin:5px;
+}
+.btn:hover{background:#d96c00}
+.slider-dots{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  right:0;
+  text-align:center;
+}
+.dot{
+  display:inline-block;
+  height:10px;width:10px;
+  background:#ffffff88;
+  border-radius:50%;
+  margin:4px;
+  cursor:pointer;
+}
+.dot.active{background:var(--saffron)}
+
+/* Sections */
+section{padding:45px 0}
+.section-title{
+  text-align:center;
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:25px;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  width:75px;
+  height:4px;
+  background:var(--saffron);
+  margin:8px auto;
+}
+.about-text{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  font-size:16px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:#fff;
+  border:1px solid #e5e9ef;
+  border-radius:7px;
+  padding:20px;
+  box-shadow:0 3px 12px #0000000c;
+}
+.card h3{color:var(--navy);margin-bottom:12px}
+.card a{color:#075b9c;font-weight:bold}
+.card a:hover{color:var(--saffron)}
+.light-section{background:var(--light)}
+
+/* Activity Images */
+.activity-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.activity-grid img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:6px;
+  background:#e6eaf0;
+}
+
+/* Lists */
+.news-list{list-style:none}
+.news-list li{
+  padding:10px 0;
+  border-bottom:1px solid #e5e5e5;
+}
+.news-list li::before{
+  content:"◆ ";
+  color:var(--saffron);
+}
+
+/* Video Gallery */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.video-box{
+  background:#fff;
+  padding:10px;
+  box-shadow:0 3px 12px #0001;
+  border-radius:6px;
+}
+.video-box iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+}
+
+/* Contact */
+.contact-box{
+  background:var(--navy);
+  color:#fff;
+  padding:25px;
+  border-radius:7px;
+  text-align:center;
+}
+.contact-box a{color:#ffd18e}
+
+/* Footer */
+footer{
+  background:#061a32;
+  color:#fff;
+  text-align:center;
+  padding:25px 10px;
+  font-size:14px;
+}
+footer p{margin:5px}
+
+/* Mobile */
+@media(max-width:950px){
+  .menu-toggle{display:block}
+  .nav-inner{
+    display:block;
+    width:100%;
+  }
+  .nav-links{
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+  }
+  .nav-links.show{display:flex}
+  .nav-links>li>a,.dropbtn{
+    width:100%;
+    text-align:left;
+    padding:12px 18px;
+    border-bottom:1px solid #ffffff20;
+  }
+  .dropdown-menu{
+    position:static;
+    box-shadow:none;
+    width:100%;
+    background:#eaf0f6;
+  }
+  .dropdown-menu a{padding-left:35px}
+  .dropdown:hover .dropdown-menu{display:none}
+  .dropdown.open .dropdown-menu{display:block}
+  .cards{grid-template-columns:1fr 1fr}
+  .activity-grid{grid-template-columns:1fr 1fr}
+  .video-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .topbar .container{justify-content:center;text-align:center}
+  .header-content{gap:7px}
+  .logo,.founder{width:55px;height:55px}
+  .header-title h1{font-size:16px}
+  .header-title p{font-size:10px}
+  .hero,.slide{min-height:320px}
+  .slide-content h2{font-size:26px}
+  .slide-content p{font-size:15px}
+  section{padding:32px 0}
+  .cards,.video-grid{grid-template-columns:1fr}
+  .activity-grid{grid-template-columns:1fr 1fr}
+  .activity-grid img{height:130px}
+}
+</style>
 </head>
+
 <body>
-<header class="topbar">
-  <div class="brand"><span class="mark">AY</span><div><strong>AKHAND YOGDAN</strong><small>Association Member Portal</small></div></div>
-  <div class="head-actions"><button id="langBtn" class="outline">English</button><button id="logoutBtn" class="outline hidden">Logout</button></div>
+
+<!-- TOP CONTACT -->
+<div class="topbar">
+  <div class="container">
+    <span>✉ akhandayogadana@gmail.com</span>
+    <span>☎ +91 8565072821 | 9616886951</span>
+    <span>Registration No.: U88900UP2025NPL233107</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-content">
+    <img class="founder" src="images/AYA10.jpeg"
+         alt="Founder"
+         onerror="this.style.display='none'">
+
+    <div class="header-title">
+      <h1>AKHAND YOGDAN ASSOCIATION SULTANPUR</h1>
+      <p>Reg. By Govt. of India | सामाजिक सेवा • शिक्षा • विकास</p>
+    </div>
+
+    <img class="logo" src="logo.png" alt="Association Logo"
+         onerror="this.style.display='none'">
+  </div>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <p class="eyebrow">EDUCATION · SERVICE · EMPOWERMENT</p>
-    <h1 data-hi="अखंड योगदान एसोसिएशन" data-en="Akhand Yogdan Association">अखंड योगदान एसोसिएशन</h1>
-    <p data-hi="सदस्य पोर्टल — पंजीकरण, सदस्यता आवेदन और आवेदन की स्थिति" data-en="Member portal — registration, membership applications and application status">सदस्य पोर्टल — पंजीकरण, सदस्यता आवेदन और आवेदन की स्थिति</p>
-  </section>
 
-  <div id="notice" class="notice hidden" role="status"></div>
+<!-- NAVIGATION -->
+<nav>
+  <div class="container nav-inner">
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open Menu">☰ MENU</button>
 
-  <section id="authView" class="grid">
-    <div class="panel">
-      <h2 data-hi="लॉगिन" data-en="Login">लॉगिन</h2>
-      <form id="loginForm">
-        <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
-        <label data-hi="पासवर्ड" data-en="Password">पासवर्ड<input id="loginPassword" type="password" required autocomplete="current-password"></label>
-        <button class="primary" type="submit" data-hi="लॉगिन करें" data-en="Sign in">लॉगिन करें</button>
-      </form>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="#about">ABOUT US</a></li>
+
+      <li class="dropdown">
+        <button class="dropbtn">MEMBERSHIP ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="register.html">Membership Registration</a></li>
+          <li><a href="login.html">Member Login</a></li>
+          <li><a href="#donation">Donation</a></li>
+          <li><a href="#donation">Donation Information</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <button class="dropbtn">OUR TEAM ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="#team">National Team</a></li>
+          <li><a href="#team">State Team</a></li>
+          <li><a href="#team">District Team</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <button class="dropbtn">EVENTS ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="#activities">Sports Activities</a></li>
+          <li><a href="#activities">Cultural Activities</a></li>
+          <li><a href="#activities">Educational Competition</a></li>
+          <li><a href="#news">Results</a></li>
+          <li><a href="#news">Certificate Information</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <button class="dropbtn">NEWS ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="#news">Notice</a></li>
+          <li><a href="#news">Current News</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <button class="dropbtn">GALLERY ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="#activities">Members</a></li>
+          <li><a href="#activities">Event Photos</a></li>
+          <li><a href="#videos">Video Gallery</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#contact">CONTACT US</a></li>
+      <li><a href="admin.html">ADMIN</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+
+  <div class="slide active"
+       style="background-image:url('images/AYA01.jpeg')">
+    <div class="slide-content">
+      <h2>AKHAND YOGDAN ASSOCIATION</h2>
+      <p>सेवा, सहयोग और समर्पण के साथ समाज के विकास की ओर एक कदम।</p>
+      <a class="btn" href="register.html">JOIN US</a>
+      <a class="btn" href="#about">KNOW MORE</a>
     </div>
-    <div class="panel">
-      <h2 data-hi="नया सदस्य पंजीकरण" data-en="New member registration">नया सदस्य पंजीकरण</h2>
-      <form id="signupForm">
-        <label data-hi="पूरा नाम" data-en="Full name">पूरा नाम<input id="signupName" required maxlength="120"></label>
-        <label>Email<input id="signupEmail" type="email" required autocomplete="email"></label>
-        <label data-hi="मोबाइल नंबर" data-en="Mobile number">मोबाइल नंबर<input id="signupMobile" type="tel" required maxlength="20"></label>
-        <label data-hi="पासवर्ड (कम से कम 8 अक्षर)" data-en="Password (at least 8 characters)">पासवर्ड (कम से कम 8 अक्षर)<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password"></label>
-        <button class="primary" type="submit" data-hi="पंजीकरण करें" data-en="Create account">पंजीकरण करें</button>
-        <p class="hint" data-hi="Email confirmation चालू होने पर आपको सत्यापन ईमेल मिलेगा। सत्यापन के बाद लॉगिन करें।" data-en="With email confirmation enabled, you will receive a verification email. Sign in after confirming it.">Email confirmation चालू होने पर आपको सत्यापन ईमेल मिलेगा। सत्यापन के बाद लॉगिन करें।</p>
-      </form>
+  </div>
+
+  <div class="slide"
+       style="background-image:url('images/AYA02.jpeg')">
+    <div class="slide-content">
+      <h2>EDUCATION FOR EVERYONE</h2>
+      <p>शिक्षा, तकनीकी ज्ञान और कौशल विकास को बढ़ावा देना।</p>
+      <a class="btn" href="register.html">BECOME A MEMBER</a>
     </div>
-  </section>
+  </div>
 
-  <section id="memberView" class="panel hidden">
-    <div class="section-head"><div><p class="eyebrow">MEMBER AREA</p><h2 data-hi="सदस्यता आवेदन" data-en="Membership application">सदस्यता आवेदन</h2></div><span id="roleBadge" class="pill">Member</span></div>
-    <form id="applicationForm" class="form-grid">
-      <label data-hi="पूरा नाम" data-en="Full name">पूरा नाम<input id="appName" required maxlength="120"></label>
-      <label data-hi="पिता/अभिभावक का नाम" data-en="Father/guardian name">पिता/अभिभावक का नाम<input id="fatherName" maxlength="120"></label>
-      <label data-hi="मोबाइल नंबर" data-en="Mobile number">मोबाइल नंबर<input id="appMobile" type="tel" required maxlength="20"></label>
-      <label>Email<input id="appEmail" type="email"></label>
-      <label class="wide" data-hi="पूरा पता" data-en="Full address">पूरा पता<textarea id="appAddress" rows="3"></textarea></label>
-      <label data-hi="जनपद" data-en="District">जनपद<input id="appDistrict" value="Sultanpur"></label>
-      <label data-hi="सदस्यता का प्रकार" data-en="Membership type">सदस्यता का प्रकार<select id="membershipType"><option>General</option><option>Life</option><option>Volunteer</option></select></label>
-      <button class="primary wide" type="submit" data-hi="आवेदन जमा करें" data-en="Submit application">आवेदन जमा करें</button>
-    </form>
-    <div class="subsection"><h3 data-hi="मेरे आवेदन" data-en="My applications">मेरे आवेदन</h3><div id="myApplications" class="table-wrap">Loading…</div></div>
-  </section>
+  <div class="slide"
+       style="background-image:url('images/AYA03.jpeg')">
+    <div class="slide-content">
+      <h2>TOGETHER FOR SOCIAL CHANGE</h2>
+      <p>एक बेहतर समाज के निर्माण में अपना योगदान दें।</p>
+      <a class="btn" href="#activities">OUR ACTIVITIES</a>
+    </div>
+  </div>
 
-  <section id="adminView" class="panel hidden">
-    <div class="section-head"><div><p class="eyebrow">SUPER ADMIN</p><h2 data-hi="प्रशासन डैशबोर्ड" data-en="Admin dashboard">प्रशासन डैशबोर्ड</h2></div><span class="pill saffron">Super Admin</span></div>
-    <div class="stats"><div><strong id="totalCount">0</strong><span data-hi="कुल आवेदन" data-en="Total applications">कुल आवेदन</span></div><div><strong id="pendingCount">0</strong><span data-hi="लंबित" data-en="Pending">लंबित</span></div><div><strong id="approvedCount">0</strong><span data-hi="स्वीकृत" data-en="Approved">स्वीकृत</span></div></div>
-    <div id="adminApplications" class="table-wrap">Loading…</div>
-  </section>
-  <footer>© Akhand Yogdan Association · Sultanpur, Uttar Pradesh</footer>
-</main>
-<script src="app.js"></script>
+  <div class="slide"
+       style="background-image:url('images/AYA04.jpeg')">
+    <div class="slide-content">
+      <h2>SPORTS AND CULTURAL DEVELOPMENT</h2>
+      <p>युवाओं की प्रतिभा और रचनात्मकता को प्रोत्साहन।</p>
+      <a class="btn" href="#activities">EXPLORE</a>
+    </div>
+  </div>
+
+  <div class="slide"
+       style="background-image:url('images/AYA05.jpeg')">
+    <div class="slide-content">
+      <h2>AKHAND YOGDAN</h2>
+      <p>आपका सहयोग, समाज का विकास।</p>
+      <a class="btn" href="register.html">REGISTER NOW</a>
+    </div>
+  </div>
+
+  <div class="slider-dots" id="sliderDots"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">ABOUT US | हमारे बारे में</h2>
+    <div class="about-text">
+      <p>
+        अखण्ड योगदान एसोसिएशन, सुल्तानपुर समाज के सर्वांगीण विकास,
+        शिक्षा, तकनीकी प्रशिक्षण, खेलकूद, सामाजिक जागरूकता तथा
+        जनकल्याणकारी गतिविधियों को प्रोत्साहित करने के उद्देश्य से
+        कार्यरत एक संस्था है।
+      </p>
+      <p style="margin-top:12px">
+        हमारा उद्देश्य समाज के प्रत्येक वर्ग को सकारात्मक गतिविधियों
+        से जोड़ना और सेवा, सहयोग एवं समर्पण की भावना को मजबूत करना है।
+      </p>
+      <a class="btn" href="register.html">Become a Member</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS AND NOTIFICATIONS -->
+<section class="light-section" id="news">
+  <div class="container">
+    <h2 class="section-title">NEWS & NOTIFICATIONS</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>NGO NEWS HEADLINES</h3>
+        <ul class="news-list">
+          <li>Akhand Yogdan Association की गतिविधियों और समाचारों के लिए जुड़े रहें।</li>
+          <li>संस्था के आगामी कार्यक्रमों की जानकारी यहाँ प्रकाशित की जाएगी।</li>
+          <li>सामाजिक सेवा से संबंधित समाचार जल्द उपलब्ध होंगे।</li>
+        </ul>
+      </div>
+
+      <div class="card" id="activities">
+        <h3>OUR ACTIVITIES</h3>
+        <div class="activity-grid">
+          <img src="images/slide1.jpeg" alt="Activity 1"
+               onerror="this.style.display='none'">
+          <img src="images/slide2.jpeg" alt="Activity 2"
+               onerror="this.style.display='none'">
+          <img src="images/slide3.jpeg" alt="Activity 3"
+               onerror="this.style.display='none'">
+          <img src="images/slide4.jpeg" alt="Activity 4"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>NOTIFICATIONS | सूचनाएँ</h3>
+        <ul class="news-list">
+          <li>सदस्यता के लिए ऑनलाइन पंजीकरण उपलब्ध है।</li>
+          <li>सदस्य अपने अकाउंट में Login कर सकते हैं।</li>
+          <li>नए नोटिस एवं सूचनाएँ समय-समय पर अपडेट की जाएँगी।</li>
+        </ul>
+        <a href="register.html">Registration के लिए यहाँ क्लिक करें →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <h2 class="section-title">OUR TEAM | हमारी टीम</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>National Team</h3>
+        <p>राष्ट्रीय स्तर पर संस्था के कार्यों का संचालन।</p>
+      </div>
+      <div class="card">
+        <h3>State Team</h3>
+        <p>प्रदेश स्तर पर संगठनात्मक गतिविधियाँ।</p>
+      </div>
+      <div class="card">
+        <h3>District Team</h3>
+        <p>जिला स्तर पर सामाजिक एवं जनकल्याणकारी गतिविधियाँ।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section class="light-section" id="donation">
+  <div class="container">
+    <h2 class="section-title">SUPPORT OUR WORK</h2>
+    <div class="about-text">
+      <p>संस्था की सामाजिक एवं जनकल्याणकारी गतिविधियों में सहयोग करने के लिए संपर्क करें।</p>
+      <a class="btn" href="#contact">CONTACT FOR DONATION</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO GALLERY -->
+<section id="videos">
+  <div class="container">
+    <h2 class="section-title">VIDEO GALLERY</h2>
+    <div class="video-grid">
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/IXRLSqal8m4"
+          title="Association Video" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+          title="Video 2" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/L6f4F3Tg5eo"
+          title="Video 3" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="light-section" id="contact">
+  <div class="container">
+    <h2 class="section-title">CONTACT US</h2>
+    <div class="contact-box">
+      <h2>AKHAND YOGDAN ASSOCIATION SULTANPUR</h2>
+      <p>Vivek Nagar, Sultanpur, Uttar Pradesh - 228001</p>
+      <p>Email:
+        <a href="mailto:akhandayogadana@gmail.com">
+          akhandayogadana@gmail.com
+        </a>
+      </p>
+      <p>Phone: +91 8565072821 | 9616886951</p>
+      <p>Registration No.: U88900UP2025NPL233107</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>AKHAND YOGDAN ASSOCIATION SULTANPUR</strong></p>
+  <p>सेवा • सहयोग • समर्पण</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="#about">About</a> |
+    <a href="register.html">Membership</a> |
+    <a href="#contact">Contact</a> |
+    <a href="login.html">Member Login</a>
+  </p>
+  <p>© <span id="year"></span> Akhand Yogdan Association. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Mobile menu
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function(){
+  navLinks.classList.toggle("show");
+});
+
+// Mobile dropdown buttons
+document.querySelectorAll(".dropbtn").forEach(function(button){
+  button.addEventListener("click", function(){
+    const parent = button.parentElement;
+    parent.classList.toggle("open");
+  });
+});
+
+// Close menu after selecting a link
+document.querySelectorAll(".nav-links a").forEach(function(link){
+  link.addEventListener("click", function(){
+    navLinks.classList.remove("show");
+    document.querySelectorAll(".dropdown").forEach(function(item){
+      item.classList.remove("open");
+    });
+  });
+});
+
+// Hero slider
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("sliderDots");
+let currentSlide = 0;
+
+slides.forEach(function(slide,index){
+  const dot = document.createElement("span");
+  dot.className = "dot" + (index === 0 ? " active" : "");
+  dot.addEventListener("click",function(){
+    showSlide(index);
+  });
+  dotsContainer.appendChild(dot);
+});
+
+function showSlide(index){
+  slides[currentSlide].classList.remove("active");
+  dotsContainer.children[currentSlide].classList.remove("active");
+
+  currentSlide = index;
+
+  slides[currentSlide].classList.add("active");
+  dotsContainer.children[currentSlide].classList.add("active");
+}
+
+setInterval(function(){
+  showSlide((currentSlide + 1) % slides.length);
+},5000);
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
