@@ -1,669 +1,278 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AKHAND YOGDAN ASSOCIATION SULTANPUR</title>
-<meta name="description" content="Akhand Yogdan Association Sultanpur - Education, Social Service, Sports and Community Development.">
-
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#09264b;
-  --blue:#123f70;
-  --saffron:#f28c18;
-  --white:#ffffff;
-  --light:#f3f6fa;
-  --dark:#202b38;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  color:var(--dark);
-  background:#fff;
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-.container{width:92%;max-width:1200px;margin:auto}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;}
 
-/* Top Contact Bar */
-.topbar{
-  background:var(--navy);
-  color:#fff;
-  padding:8px 0;
-  font-size:13px;
-}
-.topbar .container{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:8px;
-}
+/* ===== TOP MENU ===== */
+.top-menu{background:#0d1b3e;padding:0;position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:center;}
+.top-menu ul{display:flex;justify-content:center;list-style:none;flex-wrap:wrap;}
+.top-menu ul li{position:relative;}
+.top-menu a{color:white;text-decoration:none;font-size:14px;font-weight:500;padding:15px 16px;display:block;transition:0.3s;}
+.top-menu a:hover{color:#ff6f00;background:#1a237e;}
+.top-menu ul li ul{position:absolute;top:100%;left:0;background:#0d1b3e;min-width:220px;display:none;z-index:999;box-shadow:0 4px 8px rgba(0,0,0,0.3);border-top:3px solid #ff6f00;}
+.top-menu ul li ul li a{padding:12px 15px;font-size:13px;border-bottom:1px solid #1a237e;white-space:nowrap;}
+.top-menu ul li:hover > ul{display:block!important;}
+.menu-toggle{display:none;background:#0d1b3e;color:white;border:none;font-size:28px;padding:8px 18px;cursor:pointer;}
 
-/* Header */
-.header{
-  background:#fff;
-  padding:15px 0;
-  border-bottom:4px solid var(--saffron);
-}
-.header-content{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-.logo{
-  width:85px;
-  height:85px;
-  object-fit:contain;
-}
-.founder{
-  width:85px;
-  height:85px;
-  border-radius:50%;
-  object-fit:cover;
-  border:3px solid var(--saffron);
-}
-.header-title{
-  flex:1;
-  text-align:center;
-}
-.header-title h1{
-  color:var(--navy);
-  font-size:clamp(19px,3vw,32px);
-  font-weight:800;
-}
-.header-title p{
-  color:var(--saffron);
-  font-weight:bold;
-  font-size:14px;
-}
+/* CONTACT STRIP */
+.contact-strip{background:#d32f2f;color:white;padding:8px 20px;display:flex;justify-content:center;gap:30px;font-size:13px;flex-wrap:wrap;}
 
-/* Navigation */
-nav{background:var(--navy);position:sticky;top:0;z-index:1000}
-.nav-inner{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-.nav-links{
-  display:flex;
-  align-items:center;
-  list-style:none;
-}
-.nav-links li{position:relative}
-.nav-links>li>a,
-.dropbtn{
-  display:block;
-  color:white;
-  padding:14px 12px;
-  font-size:13px;
-  font-weight:bold;
-  border:0;
-  background:none;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.nav-links>li>a:hover,
-.dropbtn:hover{background:var(--saffron);color:#111}
-.dropdown-menu{
-  display:none;
-  position:absolute;
-  top:100%;
-  left:0;
-  min-width:190px;
-  background:#fff;
-  box-shadow:0 5px 15px #0002;
-  list-style:none;
-}
-.dropdown-menu a{
-  display:block;
-  padding:10px 14px;
-  color:var(--navy);
-  border-bottom:1px solid #eee;
-  font-size:13px;
-}
-.dropdown-menu a:hover{background:var(--saffron);color:#fff}
-.dropdown:hover .dropdown-menu,
-.dropdown.open .dropdown-menu{display:block}
-.menu-toggle{
-  display:none;
-  color:#fff;
-  background:var(--navy);
-  border:0;
-  font-size:25px;
-  padding:8px 14px;
-  cursor:pointer;
-}
+/* HEADER */
+.header-main{background:#e8f4f8;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:relative;min-height:110px;}
+.director-sec{display:flex;align-items:center;gap:12px;position:absolute;left:20px;top:-10px;}
+.director-sec img{width:95px;height:95px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);object-fit:cover;}
+.director-info h3{color:#d32f2f;font-size:16px;}
+.director-info p{font-size:12px;color:#000;}
+.ngo-title{text-align:center;flex:1;margin-left:180px;margin-right:120px;}
+.ngo-title h1{color:#1a237e;font-size:28px;font-family:'Poppins';font-weight:800;letter-spacing:1px;}
+.ngo-title p{color:#d32f2f;font-size:13px;font-weight:bold;}
+.logo-sec{position:absolute;right:20px;top:-10px;}
+.logo-sec img{width:95px;height:95px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);background:#fff;object-fit:cover;}
 
-/* Hero Slider */
-.hero{
-  position:relative;
-  min-height:390px;
-  background:linear-gradient(120deg,#09264b,#1b5687);
-  overflow:hidden;
-}
-.slide{
-  display:none;
-  min-height:390px;
-  background-position:center;
-  background-size:cover;
-  position:relative;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-}
-.slide.active{display:flex}
-.slide::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#001b39c9,#001b3966);
-}
-.slide-content{
-  position:relative;
-  z-index:1;
-  padding:40px 20px;
-  max-width:850px;
-}
-.slide-content h2{
-  font-size:clamp(25px,5vw,45px);
-  margin-bottom:12px;
-}
-.slide-content p{font-size:18px;margin-bottom:22px}
-.btn{
-  display:inline-block;
-  background:var(--saffron);
-  color:#fff;
-  padding:11px 23px;
-  border-radius:4px;
-  font-weight:bold;
-  margin:5px;
-}
-.btn:hover{background:#d96c00}
-.slider-dots{
-  position:absolute;
-  bottom:15px;
-  left:0;
-  right:0;
-  text-align:center;
-}
-.dot{
-  display:inline-block;
-  height:10px;width:10px;
-  background:#ffffff88;
-  border-radius:50%;
-  margin:4px;
-  cursor:pointer;
-}
-.dot.active{background:var(--saffron)}
+/* HERO - FULL PAGE */
+.hero-slider{position:relative;height:calc(100vh - 155px);min-height:550px;overflow:hidden;}
+.slide{position:absolute;width:100%;height:100%;opacity:0;transition:opacity 1s;background-size:cover;background-position:center;}
+.slide.active{opacity:1;}
+.slide::before{content:'';position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.45);}
+.hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:white;z-index:10;width:90%;}
+.hero-text h2{font-size:44px;text-shadow:2px 2px 6px #000;}
+.hero-text p{font-size:20px;margin-top:10px;}
+.btn{display:inline-block;margin-top:20px;padding:13px 32px;background:#ff6f00;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;}
 
-/* Sections */
-section{padding:45px 0}
-.section-title{
-  text-align:center;
-  color:var(--navy);
-  font-size:27px;
-  margin-bottom:25px;
-}
-.section-title::after{
-  content:"";
-  display:block;
-  width:75px;
-  height:4px;
-  background:var(--saffron);
-  margin:8px auto;
-}
-.about-text{
-  max-width:900px;
-  margin:auto;
-  text-align:center;
-  font-size:16px;
-}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.card{
-  background:#fff;
-  border:1px solid #e5e9ef;
-  border-radius:7px;
-  padding:20px;
-  box-shadow:0 3px 12px #0000000c;
-}
-.card h3{color:var(--navy);margin-bottom:12px}
-.card a{color:#075b9c;font-weight:bold}
-.card a:hover{color:var(--saffron)}
-.light-section{background:var(--light)}
+/* 3 FRAME SECTION */
+.three-frame-section{padding:40px 20px;background:#fff;display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:20px;max-width:1400px;margin:0 auto;}
+.frame-box{background:#fff;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border-top:5px solid #d32f2f;overflow:hidden;}
+.frame-header{color:white;padding:12px 15px;font-weight:700;font-size:15px;}
+.frame-header.news{background:#d32f2f;}
+.frame-header.notice{background:#ff6f00;}
+.frame-header.slider-head{background:#1a237e;}
 
-/* Activity Images */
-.activity-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-.activity-grid img{
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  border-radius:6px;
-  background:#e6eaf0;
-}
+.news-list{height:400px;overflow:hidden;position:relative;}
+.news-marquee{animation:scrollUp 30s linear infinite;}
+.news-marquee:hover{animation-play-state:paused;}
+.news-item{padding:12px;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:flex-start;}
+.news-item span.date{color:#d32f2f;font-size:10px;font-weight:700;background:#ffe0e0;padding:4px 6px;border-radius:3px;min-width:72px;text-align:center;line-height:1.2;}
+.news-item p{font-size:13px;color:#333;line-height:1.4;flex:1;}
+@keyframes scrollUp{0%{transform:translateY(0);}100%{transform:translateY(-50%);}}
 
-/* Lists */
-.news-list{list-style:none}
-.news-list li{
-  padding:10px 0;
-  border-bottom:1px solid #e5e5e5;
-}
-.news-list li::before{
-  content:"◆ ";
-  color:var(--saffron);
-}
+.middle-slider{position:relative;height:400px;overflow:hidden;background:#000;}
+.middle-slide{position:absolute;width:100%;height:100%;opacity:0;transition:opacity 1s;background-size:cover;background-position:center;}
+.middle-slide.active{opacity:1;}
+.middle-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.6);cursor:pointer;}
+.dot.active{background:#ff6f00;}
 
-/* Video Gallery */
-.video-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.video-box{
-  background:#fff;
-  padding:10px;
-  box-shadow:0 3px 12px #0001;
-  border-radius:6px;
-}
-.video-box iframe{
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-}
+.notice-list{height:400px;overflow-y:auto;padding:10px;}
+.notice-item{background:#fff8e1;border-left:4px solid #ff6f00;padding:12px;margin-bottom:12px;border-radius:5px;}
+.notice-item.new{border-left-color:#d32f2f;background:#ffebee;}
+.notice-item h4{font-size:14px;color:#0d1b3e;margin-bottom:4px;}
+.notice-item p{font-size:12px;color:#666;}
+.notice-item .badge{background:#d32f2f;color:white;font-size:10px;padding:2px 6px;border-radius:3px;margin-left:5px;}
 
-/* Contact */
-.contact-box{
-  background:var(--navy);
-  color:#fff;
-  padding:25px;
-  border-radius:7px;
-  text-align:center;
-}
-.contact-box a{color:#ffd18e}
+.video-section{background:#0d1b3e;padding:50px 20px;text-align:center;color:white;}
+.video-section h2{font-size:30px;margin-bottom:25px;color:#ff6f00;}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto;}
+.video-box{background:#000;border-radius:10px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+.video-box iframe{width:100%;height:220px;border:none;}
+.video-box p{padding:12px;background:#1a237e;font-size:13px;}
 
-/* Footer */
-footer{
-  background:#061a32;
-  color:#fff;
-  text-align:center;
-  padding:25px 10px;
-  font-size:14px;
-}
-footer p{margin:5px}
-
-/* Mobile */
-@media(max-width:950px){
-  .menu-toggle{display:block}
-  .nav-inner{
-    display:block;
-    width:100%;
-  }
-  .nav-links{
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    width:100%;
-  }
-  .nav-links.show{display:flex}
-  .nav-links>li>a,.dropbtn{
-    width:100%;
-    text-align:left;
-    padding:12px 18px;
-    border-bottom:1px solid #ffffff20;
-  }
-  .dropdown-menu{
-    position:static;
-    box-shadow:none;
-    width:100%;
-    background:#eaf0f6;
-  }
-  .dropdown-menu a{padding-left:35px}
-  .dropdown:hover .dropdown-menu{display:none}
-  .dropdown.open .dropdown-menu{display:block}
-  .cards{grid-template-columns:1fr 1fr}
-  .activity-grid{grid-template-columns:1fr 1fr}
-  .video-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-  .topbar .container{justify-content:center;text-align:center}
-  .header-content{gap:7px}
-  .logo,.founder{width:55px;height:55px}
-  .header-title h1{font-size:16px}
-  .header-title p{font-size:10px}
-  .hero,.slide{min-height:320px}
-  .slide-content h2{font-size:26px}
-  .slide-content p{font-size:15px}
-  section{padding:32px 0}
-  .cards,.video-grid{grid-template-columns:1fr}
-  .activity-grid{grid-template-columns:1fr 1fr}
-  .activity-grid img{height:130px}
+@media(max-width:900px){
+.menu-toggle{display:block;position:absolute;right:5px;top:0;}
+.top-menu{justify-content:flex-end;padding-right:50px;}
+.top-menu ul{display:none;flex-direction:column;width:100%;background:#0d1b3e;position:absolute;top:100%;left:0;}
+.top-menu ul.show{display:flex!important;}
+.top-menu ul li:hover > ul{display:none!important;}
+.top-menu ul li ul{position:static!important;display:none!important;background:#1a237e!important;width:100%;border-top:none;box-shadow:none;}
+.top-menu ul li ul.open{display:block!important;}
+.top-menu ul li ul li a{padding-left:35px!important;}
+.three-frame-section{grid-template-columns:1fr;}
+.header-main{flex-direction:column;min-height:auto;padding-top:70px;}
+.director-sec,.logo-sec{position:relative;top:0;left:0;right:0;justify-content:center;margin-bottom:8px;}
+.ngo-title{margin:0;}
+.ngo-title h1{font-size:20px;}
+.hero-slider{height:70vh;min-height:420px;}
+.hero-text h2{font-size:26px;}
+.contact-strip{flex-direction:column;gap:6px;text-align:center;}
 }
 </style>
 </head>
-
 <body>
 
-<!-- TOP CONTACT -->
-<div class="topbar">
-  <div class="container">
-    <span>✉ akhandayogadana@gmail.com</span>
-    <span>☎ +91 8565072821 | 9616886951</span>
-    <span>Registration No.: U88900UP2025NPL233107</span>
-  </div>
+<div class="top-menu">
+<button class="menu-toggle" id="menuToggle">☰</button>
+<ul id="mainMenu">
+<li><a href="index.html">HOME</a></li>
+<li><a href="about.html">ABOUT US</a></li>
+<li><a href="javascript:void(0)">MEMBERSHIP ▼</a>
+<ul><li><a href="membership.html">• Registration</a></li><li><a href="donation.html">• Donation</a></li><li><a href="donation-slip.html">• Donation slip</a></li></ul>
+</li>
+<li><a href="javascript:void(0)">OUR TEAM ▼</a>
+<ul><li><a href="national-team.html">• National Level</a></li><li><a href="state-team.html">• State Level</a></li><li><a href="district-team.html">• District Level</a></li></ul>
+</li>
+<li><a href="javascript:void(0)">EVENTS ▼</a>
+<ul><li><a href="game-registration.html">•Game Competition Registration</a></li><li><a href="cultural-registration.html">• Cultural Competition</a></li><li> <a href="educational-registration.html">• Eduacational Competition</a><li><a href="results.html">• Results</a><li><a href="verify.html" style="background:#ffcc00;color:#0f345d;padding:8px 14px;border-radius:20px;font-weight:800;"><i class="fa-solid fa-certificate"></i> Certificate Verification</a></li></li></ul>
+</li>
+<li><a href="javascript:void(0)">NEWS ▼</a>
+<ul><li><a href="notice.html">• Notice</a></li>
+  <li><a href="current.html">Current</a></li></ul>
+</li>
+<li><a href="javascript:void(0)">GALLERY ▼</a>
+<ul><li><a href="members-gallery.html">• Members</a></li><li><a href="event-photos.html">• Event Photos</a></li></ul>
+</li>
+<li><a href="contact.html">CONTACT US</a></li>
+<li><a href="admin.html">🔒 ADMIN</a></li>
+</ul>
 </div>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="container header-content">
-    <img class="founder" src="images/AYA10.jpeg"
-         alt="Founder"
-         onerror="this.style.display='none'">
-
-    <div class="header-title">
-      <h1>AKHAND YOGDAN ASSOCIATION SULTANPUR</h1>
-      <p>Reg. By Govt. of India | सामाजिक सेवा • शिक्षा • विकास</p>
-    </div>
-
-    <img class="logo" src="logo.png" alt="Association Logo"
-         onerror="this.style.display='none'">
-  </div>
-</header>
-
-<!-- NAVIGATION -->
-<nav>
-  <div class="container nav-inner">
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Open Menu">☰ MENU</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">HOME</a></li>
-      <li><a href="#about">ABOUT US</a></li>
-
-      <li class="dropdown">
-        <button class="dropbtn">MEMBERSHIP ▾</button>
-        <ul class="dropdown-menu">
-          <li><a href="register.html">Membership Registration</a></li>
-          <li><a href="login.html">Member Login</a></li>
-          <li><a href="#donation">Donation</a></li>
-          <li><a href="#donation">Donation Information</a></li>
-        </ul>
-      </li>
-
-      <li class="dropdown">
-        <button class="dropbtn">OUR TEAM ▾</button>
-        <ul class="dropdown-menu">
-          <li><a href="#team">National Team</a></li>
-          <li><a href="#team">State Team</a></li>
-          <li><a href="#team">District Team</a></li>
-        </ul>
-      </li>
-
-      <li class="dropdown">
-        <button class="dropbtn">EVENTS ▾</button>
-        <ul class="dropdown-menu">
-          <li><a href="#activities">Sports Activities</a></li>
-          <li><a href="#activities">Cultural Activities</a></li>
-          <li><a href="#activities">Educational Competition</a></li>
-          <li><a href="#news">Results</a></li>
-          <li><a href="#news">Certificate Information</a></li>
-        </ul>
-      </li>
-
-      <li class="dropdown">
-        <button class="dropbtn">NEWS ▾</button>
-        <ul class="dropdown-menu">
-          <li><a href="#news">Notice</a></li>
-          <li><a href="#news">Current News</a></li>
-        </ul>
-      </li>
-
-      <li class="dropdown">
-        <button class="dropbtn">GALLERY ▾</button>
-        <ul class="dropdown-menu">
-          <li><a href="#activities">Members</a></li>
-          <li><a href="#activities">Event Photos</a></li>
-          <li><a href="#videos">Video Gallery</a></li>
-        </ul>
-      </li>
-
-      <li><a href="#contact">CONTACT US</a></li>
-      <li><a href="admin.html">ADMIN</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- HERO SLIDER -->
-<div class="hero">
-
-  <div class="slide active"
-       style="background-image:url('images/AYA01.jpeg')">
-    <div class="slide-content">
-      <h2>AKHAND YOGDAN ASSOCIATION</h2>
-      <p>सेवा, सहयोग और समर्पण के साथ समाज के विकास की ओर एक कदम।</p>
-      <a class="btn" href="register.html">JOIN US</a>
-      <a class="btn" href="#about">KNOW MORE</a>
-    </div>
-  </div>
-
-  <div class="slide"
-       style="background-image:url('images/AYA02.jpeg')">
-    <div class="slide-content">
-      <h2>EDUCATION FOR EVERYONE</h2>
-      <p>शिक्षा, तकनीकी ज्ञान और कौशल विकास को बढ़ावा देना।</p>
-      <a class="btn" href="register.html">BECOME A MEMBER</a>
-    </div>
-  </div>
-
-  <div class="slide"
-       style="background-image:url('images/AYA03.jpeg')">
-    <div class="slide-content">
-      <h2>TOGETHER FOR SOCIAL CHANGE</h2>
-      <p>एक बेहतर समाज के निर्माण में अपना योगदान दें।</p>
-      <a class="btn" href="#activities">OUR ACTIVITIES</a>
-    </div>
-  </div>
-
-  <div class="slide"
-       style="background-image:url('images/AYA04.jpeg')">
-    <div class="slide-content">
-      <h2>SPORTS AND CULTURAL DEVELOPMENT</h2>
-      <p>युवाओं की प्रतिभा और रचनात्मकता को प्रोत्साहन।</p>
-      <a class="btn" href="#activities">EXPLORE</a>
-    </div>
-  </div>
-
-  <div class="slide"
-       style="background-image:url('images/AYA05.jpeg')">
-    <div class="slide-content">
-      <h2>AKHAND YOGDAN</h2>
-      <p>आपका सहयोग, समाज का विकास।</p>
-      <a class="btn" href="register.html">REGISTER NOW</a>
-    </div>
-  </div>
-
-  <div class="slider-dots" id="sliderDots"></div>
+<div class="contact-strip">
+<span>📧 akhandayogadana@gmail.com</span>
+<span>📱 +91 8565072821, 9616886951, 8795686100, 9161865813</span>
+<span>🏛️ Reg. No: U88900UP2025NPL233107</span>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <h2 class="section-title">ABOUT US | हमारे बारे में</h2>
-    <div class="about-text">
-      <p>
-        अखण्ड योगदान एसोसिएशन, सुल्तानपुर समाज के सर्वांगीण विकास,
-        शिक्षा, तकनीकी प्रशिक्षण, खेलकूद, सामाजिक जागरूकता तथा
-        जनकल्याणकारी गतिविधियों को प्रोत्साहित करने के उद्देश्य से
-        कार्यरत एक संस्था है।
-      </p>
-      <p style="margin-top:12px">
-        हमारा उद्देश्य समाज के प्रत्येक वर्ग को सकारात्मक गतिविधियों
-        से जोड़ना और सेवा, सहयोग एवं समर्पण की भावना को मजबूत करना है।
-      </p>
-      <a class="btn" href="register.html">Become a Member</a>
-    </div>
-  </div>
-</section>
+<div class="header-main">
+<div class="director-sec">
+<img src="images/AYA10.jpeg" alt="Mr.Om Kumar Verma">
+<div class="director-info"><h3>Mr.Om Kumar Verma</h3><p>Founder & Director</p><p>Mobile: 8565072821</p></div>
+</div>
+<div class="ngo-title">
+<h1>AKHAND YOGDAN ASSOCIATION SULTANPUR</h1>
+<p>Reg. By Govt. Of India</p>
+</div>
+<div class="logo-sec"><img src="logo.png" alt="Logo"></div>
+</div>
 
-<!-- NEWS AND NOTIFICATIONS -->
-<section class="light-section" id="news">
-  <div class="container">
-    <h2 class="section-title">NEWS & NOTIFICATIONS</h2>
+<div class="hero-slider">
+<div class="slide active" style="background-image:url('images/AYA01.jpeg')"></div>
+<div class="slide" style="background-image:url('images/AYA02.jpeg')"></div>
+<div class="slide" style="background-image:url('images/AYA03.jpeg')"></div>
+<div class="slide" style="background-image:url('images/AYA04.jpeg')"></div>
+  <div class="slide" style="background-image:url('images/AYA05.jpeg')"></div>
+  <div class="slide" style="background-image:url('images/AYA06.jpeg')"></div>
+  <div class="slide" style="background-image:url('images/AYA07.jpeg')"></div>
+  <div class="slide" style="background-image:url('images/AYA08.jpeg')"></div>
+<div class="hero-text"><h2>Welcome to Our NGO</h2><p>Learn. Grow. Empower</p><a href="registration.html" class="btn">Join Us Today</a></div>
+</div>
 
-    <div class="cards">
-      <div class="card">
-        <h3>NGO NEWS HEADLINES</h3>
-        <ul class="news-list">
-          <li>Akhand Yogdan Association की गतिविधियों और समाचारों के लिए जुड़े रहें।</li>
-          <li>संस्था के आगामी कार्यक्रमों की जानकारी यहाँ प्रकाशित की जाएगी।</li>
-          <li>सामाजिक सेवा से संबंधित समाचार जल्द उपलब्ध होंगे।</li>
-        </ul>
-      </div>
+<div class="three-frame-section">
 
-      <div class="card" id="activities">
-        <h3>OUR ACTIVITIES</h3>
-        <div class="activity-grid">
-          <img src="images/slide1.jpeg" alt="Activity 1"
-               onerror="this.style.display='none'">
-          <img src="images/slide2.jpeg" alt="Activity 2"
-               onerror="this.style.display='none'">
-          <img src="images/slide3.jpeg" alt="Activity 3"
-               onerror="this.style.display='none'">
-          <img src="images/slide4.jpeg" alt="Activity 4"
-               onerror="this.style.display='none'">
-        </div>
-      </div>
+<div class="frame-box">
+<div class="frame-header news">📰 NGO News Headlines</div>
+<div class="news-list">
+<div class="news-marquee">
+<div class="news-item"><span class="date">14 Nov 2026</span><p><b>Games Competition 2026</b> – St. Joseph Glorious Public School Dhammaur, Sultanpur Kho-Kho & Volleyball.</p></div>
+<div class="news-item"><span class="date">15 Nov 2026</span><p><b>Membership Drive</b> – Naye sadasyon ka panjikaran shuru.</p></div>
+<div class="news-item"><span class="date">01 Dec 2026</span><p><b>AIDS Jagrukta Rally</b> – Dhammaur & Sultanpur City.</p></div>
+<div class="news-item"><span class="date">13 Dec 2026</span><p><b>Core Member Meeting</b> – NGO karyalay rashtriya baithak.</p></div>
+<div class="news-item"><span class="date">20 & 25 Dec</span><p><b>Samajik Karya</b> – Shaikshanik Ujjwala dwara shiksha jagruti abhiyan.</p></div>
+<div class="news-item"><span class="date">14 Nov 2026</span><p><b>St. Joseph School Dhammaur</b> – Kho-Kho & Volleyball Pratiyogita ka safal aayojan.</p></div>
+<div class="news-item"><span class="date">15 Nov 2026</span><p><b>Membership Drive</b> – Naye sadasyon ka panjikaran.</p></div>
+</div>
+</div>
+</div>
 
-      <div class="card">
-        <h3>NOTIFICATIONS | सूचनाएँ</h3>
-        <ul class="news-list">
-          <li>सदस्यता के लिए ऑनलाइन पंजीकरण उपलब्ध है।</li>
-          <li>सदस्य अपने अकाउंट में Login कर सकते हैं।</li>
-          <li>नए नोटिस एवं सूचनाएँ समय-समय पर अपडेट की जाएँगी।</li>
-        </ul>
-        <a href="register.html">Registration के लिए यहाँ क्लिक करें →</a>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="frame-box">
+<div class="frame-header slider-head">🖼️ Our Activities - Images</div>
+<div class="middle-slider" id="middleSlider">
+<div class="middle-slide active" style="background-image:url('images/slide1.jpeg')"></div>
+<div class="middle-slide" style="background-image:url('images/slide2.jpeg')"></div>
+<div class="middle-slide" style="background-image:url('images/slide3.jpeg')"></div>
+<div class="middle-slide" style="background-image:url('images/slide4.jpeg')"></div>
+<div class="middle-dots" id="dots"></div>
+</div>
+</div>
 
-<!-- TEAM -->
-<section id="team">
-  <div class="container">
-    <h2 class="section-title">OUR TEAM | हमारी टीम</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>National Team</h3>
-        <p>राष्ट्रीय स्तर पर संस्था के कार्यों का संचालन।</p>
-      </div>
-      <div class="card">
-        <h3>State Team</h3>
-        <p>प्रदेश स्तर पर संगठनात्मक गतिविधियाँ।</p>
-      </div>
-      <div class="card">
-        <h3>District Team</h3>
-        <p>जिला स्तर पर सामाजिक एवं जनकल्याणकारी गतिविधियाँ।</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="frame-box">
+<div class="frame-header notice">🔔 Notifications / Suchna</div>
+<div class="notice-list">
+<div class="notice-item new"><h4>Registration Open <span class="badge">NEW</span></h4><p>Game Registration 2026-27 ke liye form bharna shuru.</p></div>
+<div class="notice-item"><h4>Donation Receipt</h4><p>Donation slip online download karein - Member portal se.</p></div>
+<div class="notice-item new"><h4>Result Declared <span class="badge">NEW</span></h4><p>Hindi Diwas Hindi Prashnottari ka result 05 Nov 2026 ko website par.</p></div>
+<div class="notice-item"><h4>Meeting Notice</h4><p>Jila stariya baithak 01 November ko 11 AM.</p></div>
+<div class="notice-item"><h4>Certificate Verification</h4><p>Apne certificate ka satyapan Record Verification se karein.</p></div>
+</div>
+</div>
 
-<!-- DONATION -->
-<section class="light-section" id="donation">
-  <div class="container">
-    <h2 class="section-title">SUPPORT OUR WORK</h2>
-    <div class="about-text">
-      <p>संस्था की सामाजिक एवं जनकल्याणकारी गतिविधियों में सहयोग करने के लिए संपर्क करें।</p>
-      <a class="btn" href="#contact">CONTACT FOR DONATION</a>
-    </div>
-  </div>
-</section>
+</div>
 
-<!-- VIDEO GALLERY -->
-<section id="videos">
-  <div class="container">
-    <h2 class="section-title">VIDEO GALLERY</h2>
-    <div class="video-grid">
-      <div class="video-box">
-        <iframe src="https://www.youtube.com/embed/IXRLSqal8m4"
-          title="Association Video" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="video-box">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-          title="Video 2" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="video-box">
-        <iframe src="https://www.youtube.com/embed/L6f4F3Tg5eo"
-          title="Video 3" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="video-section">
+<h2>🎥 Our NGO Video Gallery</h2>
+<div class="video-grid">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/IXRLSqal8m4" allowfullscreen></iframe>
+<p>Akhand Yogdan Association - Introduction</p>
+</div>
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+<p>Social Work Activity - Sultanpur</p>
+</div>
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/L6f4F3Tg5eo" allowfullscreen></iframe>
+<p>Blood Donation Camp 2026 - Highlights</p>
+</div>
+</div>
+</div>
 
-<!-- CONTACT -->
-<section class="light-section" id="contact">
-  <div class="container">
-    <h2 class="section-title">CONTACT US</h2>
-    <div class="contact-box">
-      <h2>AKHAND YOGDAN ASSOCIATION SULTANPUR</h2>
-      <p>Vivek Nagar, Sultanpur, Uttar Pradesh - 228001</p>
-      <p>Email:
-        <a href="mailto:akhandayogadana@gmail.com">
-          akhandayogadana@gmail.com
-        </a>
-      </p>
-      <p>Phone: +91 8565072821 | 9616886951</p>
-      <p>Registration No.: U88900UP2025NPL233107</p>
-    </div>
-  </div>
-</section>
+<script>
+// Hamburger Menu
+const menuToggle = document.getElementById('menuToggle');
+const mainMenu = document.getElementById('mainMenu');
+menuToggle.addEventListener('click', () => {
+  mainMenu.classList.toggle('show');
+});
 
-<!-- FOOTER -->
-<footer>
-  <p><strong>AKHAND YOGDAN ASSOCIATION SULTANPUR</strong></p>
-  <p>सेवा • सहयोग • समर्पण</p>
-  <p>
-    <a href="index.html">Home</a> |
-    <a href="#about">About</a> |
-    <a href="register.html">Membership</a> |
-    <a href="#contact">Contact</a> |
-    <a href="login.html">Member Login</a>
-  </p>
-  <p>© <span id="year"></span> Akhand Yogdan Association. All Rights Reserved.</p>
-</footer>
+// Mobile Dropdown on Click
+document.querySelectorAll('#mainMenu > li > a').forEach(link => {
+  link.addEventListener('click', function(e){
+    if(window.innerWidth <= 900){
+      const sub = this.nextElementSibling;
+      if(sub && sub.tagName === 'UL'){
+        e.preventDefault();
+        sub.classList.toggle('open');
+      }
+    }
+  });
+});
 
+// Top Hero Slider
+let sIndex=0;
+const slides=document.querySelectorAll('.hero-slider .slide');
+function nextHero(){
+  if(!slides.length) return;
+  slides[sIndex].classList.remove('active');
+  sIndex=(sIndex+1)%slides.length;
+  slides[sIndex].classList.add('active');
+}
+setInterval(nextHero,4000);
+
+// Middle Slider
+let mIndex=0;
+const mSlides=document.querySelectorAll('.middle-slide');
+const dotsContainer=document.getElementById('dots');
+if(mSlides.length){
+  mSlides.forEach((_,i)=>{
+    let d=document.createElement('div');
+    d.className='dot'+(i==0?' active':'');
+    d.addEventListener('click',()=>{goMiddle(i);});
+    dotsContainer.appendChild(d);
+  });
+  const dots=document.querySelectorAll('.dot');
+  window.goMiddle=function(n){
+    mSlides[mIndex].classList.remove('active');
+    dots[mIndex].classList.remove('active');
+    mIndex=n;
+    mSlides[mIndex].classList.add('active');
+    dots[mIndex].classList.add('active');
+  }
+  setInterval(()=>{window.goMiddle((mIndex+1)%mSlides.length);},3000);
+}
+</script>
 <script>
 // Mobile menu
 const menuToggle = document.getElementById("menuToggle");
@@ -975,5 +584,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
 })();
 
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+</body>
 </html>
